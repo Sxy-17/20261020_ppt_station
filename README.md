@@ -1,82 +1,83 @@
-# PPT 工作台
+# patina_ppt_station
 
-> 将旧课件放入 `inbox/` 目录并向 AI 助手发出指令，即可批量翻新 PPT：
-> 重新套用模板与排版、逐页生成新稿；用户在网页上对照审核、逐页裁决，
-> 最终导出一份全部对象可编辑的 .pptx 文件。
+把一个文件夹交给任何能跑命令的 AI 编程助手，跟它对话，就能翻新一份旧 PPT，或者从零做一份新的。你在网页里逐页看、改、拍板，最后导出的 .pptx 里每个字、每条线都是原生可编辑对象。
 
-## 功能范围
+叫 patina（包浆）是因为这个工作台真正在长的东西不是功能，是 `library/aesthetics/` 里那一篇篇审美 .md：你每通过一页、每认可一次美化，库就厚一篇，下一次出稿就更像你的口味。
 
-| 场景 | 操作方式 | 状态 |
-|---|---|---|
-| 翻新旧课件（保留内容，更新模板/图示/排版） | 课件放入 `inbox/`，指示 AI"翻新 inbox 中的课件" | 可用 |
-| 从零制作 PPT（基于论文、代码、项目素材） | 素材放入 `inbox/`，指示 AI 生成 | 建设中（大纲确认页可用） |
-| 复用自有模板制作新 PPT | 提供模板文件，指示 AI 导入 | 部分可用（配色与字体自动提取；母版结构复用建设中） |
+![总览](docs/architecture-overview.svg)
 
-## 环境要求
+## 它由什么组成
 
-- Windows，已安装 PowerPoint（旧格式转换与逐页截图依赖本机 Office）
-- 推荐克隆方式（主仓与引擎均为浅克隆，约 70MB）：
+- **引擎**：[ppt-master](https://github.com/hugohe3/ppt-master)（MIT，以子模块引入，一字未改）。负责把规范化 SVG 编译成原生可编辑的 PPTX，动效也能进 PowerPoint 动画窗格。
+- **工作台** `station/`：准备链（.ppt 转换、逐页截图、抽文字、诊断）、网页审核与编辑、导出封装。全部是 Python 脚本加一个 Flask 服务，没有构建链。
+- **审美库** `library/aesthetics/`：模板、图形配方、动效、页面角色、叙事流，每篇一个 .md，只增不删。`previews/` 里是每篇的样张，选模板时直接看。
+- **AI 的两份手册**：`SKILL.md` 是运行流程，`AGENTS.md` 是必须遵守的规矩（哪些目录不能碰、改之前先说什么、commit 前查什么）。
+
+中间形式只有一种：规范化 SVG。你在网页上看到的那一页，就是导出的那一页。
+
+## 能做什么，不能做什么
+
+能做的：
+
+- 翻新旧 .ppt / .pptx：换模板、重排版，图形页保底贴原图，有视觉输入时可以重绘。
+- 网页里逐页裁决（保留原图 / 通过 / 重绘）、用自然语言提修改意见让 AI 异步处理、直接拖拽改字改色改字号，保存时自动过质量检查。
+- 导出全对象可编辑的 .pptx；按页开入场动效，时长可在 PowerPoint 里改。
+- 导入你自己的 pptx 当模板（配色与字体会自动提取）。
+- 从论文、代码、大纲出发从零出稿（大纲确认页可用，其余在建）。
+
+做不到或不打算做的：
+
+- 只在装了 PowerPoint 的 Windows 上跑。旧格式转换和逐页截图走 Office COM，没有替代路径。
+- 没有桌面程序，没有一键安装包。它假定你手边有一个能读文件、能跑命令的 AI 编程助手。
+- 图形页重绘只信眼睛：AI 没有视觉输入时一律保留原图，不凭文字猜拓扑。
+
+## 开始用
 
 ```bash
-git clone --depth 1 --recurse-submodules --shallow-submodules <本仓库地址>
-```
-
-- 已克隆但引擎缺失时（报"引擎未拉取"即此原因）：
-
-```bash
-git submodule update --init --depth 1 ppt-master
-```
-- Python 3.10+；首次初始化虚拟环境：
-
-```bash
+git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/Sxy-17/patina_ppt_station.git
+cd patina_ppt_station
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
 ```
 
-## 使用流程
-
-1. **投放文件**：将待处理的 .ppt/.pptx 及素材放入 `inbox/`。AI 仅读取该目录，
-   处理前会先给出清单并征询确认。
-2. **发出指令**：对任意 AI 助手（Claude Code、pi 等）说明：
-
-   > 读 `c:/你的路径/20261020_ppt_station/SKILL.md`，翻新 inbox 里的课件。
-
-3. **网页确认与审核**：AI 依次打开两个页面——
-   - **选择页**：呈现体检诊断与处方建议（画幅、风格、页面范围、图形页策略）。
-     确认后开始生成；也可选择"由 AI 决定，先出 10 页试稿"。
-   - **审核工作台**：左侧原页截图、右侧新稿。逐页裁决（保留原图 / 通过 / 重绘），
-     或在意见框以自然语言提出修改要求，由 AI 异步处理后提示查看。
-     页面元素亦可直接编辑（拖动、改字、缩放、增删，保存时自动通过质量检查）。
-4. **导出**：审核完成后指示 AI 导出，成品位于 `projects/<任务名>/exports/`。
-
-## 常用命令
+已经克隆但 `ppt-master/` 是空的（报"引擎未拉取"就是这个问题）：
 
 ```bash
-.venv/Scripts/python station/server.py    # 启动审核网页 → http://127.0.0.1:7610
+git submodule update --init --depth 1 ppt-master
 ```
 
-工作台快捷键：`1` 保留原图 · `2` 通过 · `3` 重绘 · `S` 星标 · `←/→` 翻页 · `Ctrl+K` 命令面板。
+然后：
 
-## 目录说明
+1. 把要处理的 ppt / pptx 放进 `inbox/`。AI 只读这个目录，动之前会先给你一份清单。
+2. 对 AI 助手说一句：读 `SKILL.md`，翻新 inbox 里的 PPT。
+3. AI 会先开一个选择页（画幅、模板、页面范围、图形页策略），确认后再开工作台：左边原页截图，右边新稿。
+4. 审完说"导出"，成品在 `projects/<任务名>/exports/`。
+
+工作台也可以自己开：
+
+```bash
+.venv/Scripts/python station/server.py      # http://127.0.0.1:7610
+```
+
+快捷键：`1` 保留原图 · `2` 通过 · `3` 重绘 · `S` 星标 · `←/→` 翻页 · `Ctrl+K` 命令面板。
+
+## 目录
 
 ```
-inbox/                  投料区（用户投放，AI 只读盘点）
-projects/<任务名>/
-  exports/*.pptx        最终成品
-  pages/                每页的截图、新稿与裁决记录（支持中断后续接）
+inbox/        你投放的材料（AI 只读）
+projects/     每个任务的工作区：截图、新稿、裁决记录、成品——不进 git
+library/      审美库，一篇 .md 一条审美，previews/ 是样张
+station/      工作台代码：prep/ 准备链、server.py 网页、export/ 导出、static/ 前端
+ppt-master/   引擎，子模块，只读
+docs/         设计方案、工程记录、引擎机制导览
+SKILL.md      AI 的运行手册
+AGENTS.md     AI 必须遵守的协作规矩
 ```
 
-## 设计原则
+## 审美库怎么长
 
-1. **图形不丢失**：旧课件中的图示在新版中必定可见（保底贴原图，可再升级为重绘）
-2. **用户决策**：风格选择与逐页裁决均由用户确认，AI 仅提供建议与执行
-3. **状态可恢复**：全部状态以文件保存，审核中断后可随时继续
+你在工作台点"通过"，或者认可一次 AI 美化，AI 应当问你一句"要不要沉淀成审美 .md"。沉淀进去的是设计决策——色板、字号阶梯、节点样式、箭头语言、禁止清单——不是页面上的内容。写库的规矩在 `library/aesthetics/AESTHETICS.md`，一页纸。
 
-## 文档索引
+## 许可
 
-| 文档 | 内容 |
-|---|---|
-| `SKILL.md` | 运行手册（AI 执行流程） |
-| `docs/PLAN.md` | 设计方案与决策记录 |
-| `docs/FIRST-TEST.md` | 首次全流程测试清单 |
-| `AGENTS.md` / `docs/ENGINEERING.md` | 开发协作规范与工程记录 |
+MIT，见 `LICENSE`。引擎 ppt-master 同为 MIT。

@@ -6,7 +6,7 @@
 ## 前置
 
 ```bash
-cd c:/!Minerva/workspace/20261020_ppt_station
+cd patina_ppt_station
 # 服务是否在跑（没有则启动）
 curl -s http://127.0.0.1:7610/api/tasks || .venv/Scripts/python station/server.py --port 7610 &
 ```

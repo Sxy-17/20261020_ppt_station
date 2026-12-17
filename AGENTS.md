@@ -40,7 +40,7 @@
 ## 工作区结构（可迁移架构）
 
 ```
-20261020_ppt_station/
+patina_ppt_station/
 ├── AGENTS.md / README.md / SKILL.md   ← 三份入口文档（协作规矩/人看/运行手册）
 ├── 功能与界面说明.md                    ← 原始需求书
 ├── docs/

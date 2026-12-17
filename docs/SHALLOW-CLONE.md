@@ -56,7 +56,7 @@ git clone --depth 1 --recurse-submodules --shallow-submodules <url>
 
 ```bash
 # 干净目录模拟浅克隆（本地 file:// 协议，不耗网络）
-git clone --depth 1 --no-recurse-submodules file:///c:/!Minerva/workspace/20261020_ppt_station tmp/clone_test
+git clone --depth 1 --no-recurse-submodules file:///path/to/patina_ppt_station tmp/clone_test
 # ① 无引擎状态：export 应打印守卫提示（非裸异常）
 # ② 按 Tier1/2 修复路径补引擎 → attribution_guard 通过
 # ③ export 单页成功 → 清理 tmp/clone_test
