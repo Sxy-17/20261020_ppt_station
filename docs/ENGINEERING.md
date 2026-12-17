@@ -71,6 +71,7 @@
 | R28 | **提交前核对暂存清单**：禁盲用 `git add -A`——先 `git status --short` 逐项过目再 add 指定路径；`.gitignore` 红线目录清单化（.workbuddy/ 已入）；push 后抽查 `git ls-files` 确认无隐私路径 | #44：私有记忆上远程，用户隐私红线 |
 
 | R29 | **字体定律**：代码块 Consolas，其余一切文字（标题/正文/公式文本/图注）Microsoft YaHei；成品导出后做全册 typeface 扫描复核，违例字体（Times/仿宋/宋体/Arial）字符串级替换；定律落在 SKILL.md Step4 | 大佬 comment「啥字体都有」（#45：1385 处混入字体） |
+| R30 | **入库内容零用户痕迹**：仓库要开源，`library/`、`docs/`、`station/` 里不得出现可对应到用户具体材料的内容——学科术语、课件标题、页码/页数/配色/文件名、诊断数字都算；样张/示例一律用中性占位文字（"标题文字示例""要点一"），文档里提到真实任务页用"某页"代替 Pxx；写库文件、写文档、commit 前用 `git grep` 扫一遍主题词自查；用户关于"不要体现我的内容"的口头指示必须当条落进本表，不许只留在对话里 | #46：8 张模板样张硬编码用户课件标题与术语并已推送 |
 
 | R26 | **流程闸门落盘（防接力丢步）**：A 路线每完成一步，把「当前步骤 / 下一道闸」写进 `project.json`（`status` + `next_gate` 字段）；`batch_draft.py` 出稿后的唯一合法下一步 = 起 `server.py` 工作台 + `wait_requests.py` 值守；全册导出必须由用户在聊天里发起（三纪律③），agent 不得把「导出成品」当任务终点——A 路线的阶段性交付物是**审核基础设施**，不是文件；跨模型/跨会话接手第一动作 = 读 `project.json` 决定从哪继续，不凭对话惯性 | #42：换模型三次接力后流程闸门全丢 |
 
@@ -233,3 +234,4 @@
 | 43 | 1123 | svg_to_pptx 单批 ≥31 页产物损坏（slide part/rels 不全，python-pptx 报 rId 缺失、PowerPoint 拒开）；≤20 页批次正常 | 引擎大批量编译的 part 命名/关系 bug（未深究，上游问题）；全册导出前必须 python-pptx 回读页数 + COM 试开 | export.py 分批 ≤20 页 + PowerPoint COM `Slides.InsertFromFile` 合并（注意 SlideEnd 必须用源页数，不能传 999） |
 | 44 | 1123 | 生成器 run 级升级后，段落**首行 tspan 没带 x/dy**（只有 bullet 带了 x）→ 第二段起全叠在首行基线；多轮截图目检（4 宫格缩略）没看出来 | 行首 tspan 的 x/dy 规则对**每个段落首行**同样成立（i>0 时必须 `x=... data-paragraph-soft-break="0" dy=...`），不是只对折行续行 | row_tspan 统一用 pos 变量：i==0 无属性、否则 x+soft+dy；缩略图目检 ≤4 宫格且每格 ≥640px，重叠类缺陷放大单页看 |
 | 45 | 1123 | 值守 `--done` 批量标完成后用户重按 redraw，pending_requests.jsonl 里 working 条目堆积到 50 条/46 页无人处理——值守循环只看"新意见"不盘点存量 | 值守进入时必须先 dump 全部 working/pending 存量再处理增量；"agent 正在改这页"是用户可见的承诺，不能靠单次 `--done` 一刀切 | 值守开场固定动作：`jsonl` 存量盘点 → 逐页核对 draft 实况 → 处理 → 批量 done |
+| 46 | 1217 | 用户早已指示"审美库换成不体现我工作内容的空审美"，但指示只留在对话里，没进 ENGINEERING 也没执行：`make_template_previews.py` 把用户课件标题与术语硬编码为样张文字，8 张 svg 随库入库并推送；用户准备开源时才发现 | 口头指示没落成规范；写库文件/写文档时没有"用户内容"自查项；docs 里也散落着真实任务的页码、诊断数字 | R30；样张文字改中性占位并重生成 8 张；全仓 `git grep` 主题词扫描清零；docs 中 Pxx/元数据引用逐条改"某页" |
