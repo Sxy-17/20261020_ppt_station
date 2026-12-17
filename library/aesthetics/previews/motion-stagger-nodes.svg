@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="思源黑体, sans-serif">
+  <rect width="640" height="360" fill="#FFFFFF"/>
+  <text x="28" y="28" font-family="思源黑体, sans-serif" font-size="13" font-weight="bold" fill="#1D2430">逐节点入场（stagger 节奏）</text>
+  <text x="28" y="44" font-size="11" fill="#8A94A0">动效配方 · 模板样张</text>
+  <text x="612" y="28" font-size="10.5" fill="#8A94A0" text-anchor="end">specimen · motion-stagger-nodes</text>
+  <rect x="28" y="68" width="176" height="150" rx="10" fill="#FFFFFF" stroke="#8A94A0" stroke-width="1"/>
+  <g opacity="0.18"><rect x="44" y="84" width="144" height="12" rx="3" fill="#1F4E79"/></g>
+  <g opacity="1"><rect x="44" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="0.18"><rect x="92" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="0.18"><rect x="140" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="0.18"><line x1="84" y1="144" x2="92" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="92,140 99,144 92,148" fill="#1F4E79"/></g>
+  <g opacity="0.18"><line x1="132" y1="144" x2="140" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="140,140 147,144 140,148" fill="#1F4E79"/></g>
+  <text x="116" y="240" font-size="11" font-weight="bold" fill="#1D2430" text-anchor="middle">0.0 s</text>
+  <text x="116" y="256" font-size="10" fill="#8A94A0" text-anchor="middle">只有节点 1</text>
+  <rect x="232" y="68" width="176" height="150" rx="10" fill="#FFFFFF" stroke="#8A94A0" stroke-width="1"/>
+  <g opacity="0.18"><rect x="248" y="84" width="144" height="12" rx="3" fill="#1F4E79"/></g>
+  <g opacity="1"><rect x="248" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="1"><rect x="296" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="0.18"><rect x="344" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="1"><line x1="288" y1="144" x2="296" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="296,140 303,144 296,148" fill="#1F4E79"/></g>
+  <g opacity="0.18"><line x1="336" y1="144" x2="344" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="344,140 351,144 344,148" fill="#1F4E79"/></g>
+  <text x="320" y="240" font-size="11" font-weight="bold" fill="#1D2430" text-anchor="middle">0.6 s</text>
+  <text x="320" y="256" font-size="10" fill="#8A94A0" text-anchor="middle">节点 2 + 连线 1→2</text>
+  <rect x="436" y="68" width="176" height="150" rx="10" fill="#FFFFFF" stroke="#8A94A0" stroke-width="1"/>
+  <g opacity="1"><rect x="452" y="84" width="144" height="12" rx="3" fill="#1F4E79"/></g>
+  <g opacity="1"><rect x="452" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="1"><rect x="500" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="1"><rect x="548" y="128" width="40" height="32" rx="6" fill="#F5F7FA" stroke="#1F4E79" stroke-width="1.5"/></g>
+  <g opacity="1"><line x1="492" y1="144" x2="500" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="500,140 507,144 500,148" fill="#1F4E79"/></g>
+  <g opacity="1"><line x1="540" y1="144" x2="548" y2="144" stroke="#1F4E79" stroke-width="2"/><polygon points="548,140 555,144 548,148" fill="#1F4E79"/></g>
+  <text x="524" y="240" font-size="11" font-weight="bold" fill="#1D2430" text-anchor="middle">1.2 s</text>
+  <text x="524" y="256" font-size="10" fill="#8A94A0" text-anchor="middle">节点 3 + 连线 2→3 + 结论条</text>
+  <text x="28" y="336" font-size="10.5" fill="#8A94A0">按讲解顺序长出来 · 每节点 0.3s · 间隔 0.15–0.2s · 连线在两端节点之后 · 结论条最后 · 默认关</text>
+</svg>

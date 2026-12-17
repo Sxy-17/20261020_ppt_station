@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="思源黑体, sans-serif">
+  <rect width="640" height="360" fill="#0B1220"/>
+  <text x="28" y="28" font-family="思源黑体, sans-serif" font-size="13" font-weight="bold" fill="#E6EDF7">深空分层架构图</text>
+  <text x="28" y="44" font-size="11" fill="#9FB0AC">图形配方 · 模板样张</text>
+  <text x="612" y="28" font-size="10.5" fill="#9FB0AC" text-anchor="end">specimen · diagram-recipe-deepspace-layers</text>
+  <rect x="84" y="70" width="528" height="66" rx="10" fill="#151F33"/>
+  <text transform="rotate(-90 68 103)" x="68" y="103" font-size="12" fill="#9FB0AC" text-anchor="middle">输出层</text>
+  <rect x="164" y="83" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="216" y="108" font-size="13" fill="#E6EDF7" text-anchor="middle">结果</text>
+  <circle cx="216" cy="123" r="2.5" fill="#4C8DFF"/>
+  <circle cx="216" cy="83" r="2.5" fill="#4C8DFF"/>
+  <rect x="428" y="83" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="480" y="108" font-size="13" fill="#E6EDF7" text-anchor="middle">评估</text>
+  <circle cx="480" cy="123" r="2.5" fill="#4C8DFF"/>
+  <circle cx="480" cy="83" r="2.5" fill="#4C8DFF"/>
+  <rect x="84" y="150" width="528" height="66" rx="10" fill="#151F33"/>
+  <text transform="rotate(-90 68 183)" x="68" y="183" font-size="12" fill="#9FB0AC" text-anchor="middle">模型层</text>
+  <rect x="164" y="163" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="216" y="188" font-size="13" fill="#E6EDF7" text-anchor="middle">编码</text>
+  <circle cx="216" cy="203" r="2.5" fill="#4C8DFF"/>
+  <circle cx="216" cy="163" r="2.5" fill="#4C8DFF"/>
+  <rect x="428" y="163" width="104" height="40" rx="8" fill="#0B1220" stroke="#22D3EE" stroke-width="2"/>
+  <text x="480" y="188" font-size="13" fill="#22D3EE" text-anchor="middle">解码</text>
+  <circle cx="480" cy="203" r="2.5" fill="#4C8DFF"/>
+  <circle cx="480" cy="163" r="2.5" fill="#4C8DFF"/>
+  <rect x="84" y="230" width="528" height="66" rx="10" fill="#151F33"/>
+  <text transform="rotate(-90 68 263)" x="68" y="263" font-size="12" fill="#9FB0AC" text-anchor="middle">数据层</text>
+  <rect x="120" y="243" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="172" y="268" font-size="13" fill="#E6EDF7" text-anchor="middle">输入 A</text>
+  <circle cx="172" cy="283" r="2.5" fill="#4C8DFF"/>
+  <circle cx="172" cy="243" r="2.5" fill="#4C8DFF"/>
+  <rect x="296" y="243" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="348" y="268" font-size="13" fill="#E6EDF7" text-anchor="middle">输入 B</text>
+  <circle cx="348" cy="283" r="2.5" fill="#4C8DFF"/>
+  <circle cx="348" cy="243" r="2.5" fill="#4C8DFF"/>
+  <rect x="472" y="243" width="104" height="40" rx="8" fill="#0B1220" stroke="#264070" stroke-width="1"/>
+  <text x="524" y="268" font-size="13" fill="#E6EDF7" text-anchor="middle">输入 C</text>
+  <circle cx="524" cy="283" r="2.5" fill="#4C8DFF"/>
+  <circle cx="524" cy="243" r="2.5" fill="#4C8DFF"/>
+  <line x1="172" y1="243" x2="172" y2="222" stroke="#4C8DFF" stroke-width="2"/>
+  <polygon points="172.0,216.0 176.4,224.0 167.6,224.0" fill="#4C8DFF"/>
+  <line x1="348" y1="243" x2="348" y2="222" stroke="#4C8DFF" stroke-width="2"/>
+  <polygon points="348.0,216.0 352.4,224.0 343.6,224.0" fill="#4C8DFF"/>
+  <line x1="524" y1="243" x2="524" y2="222" stroke="#4C8DFF" stroke-width="2"/>
+  <polygon points="524.0,216.0 528.4,224.0 519.6,224.0" fill="#4C8DFF"/>
+  <line x1="260" y1="163" x2="260" y2="142" stroke="#4C8DFF" stroke-width="2"/>
+  <polygon points="260.0,136.0 264.4,144.0 255.6,144.0" fill="#4C8DFF"/>
+  <line x1="436" y1="163" x2="436" y2="142" stroke="#4C8DFF" stroke-width="2"/>
+  <polygon points="436.0,136.0 440.4,144.0 431.6,144.0" fill="#4C8DFF"/>
+  <line x1="312" y1="183" x2="384" y2="183" stroke="#585F6B" stroke-width="1.5"/>
+  <polygon points="392.0,183.0 385.0,186.8 385.0,179.2" fill="#585F6B"/>
+  <text x="28" y="336" font-size="10.5" fill="#9FB0AC">层带 + 层名竖排 · 圆角卡亮边 30% · 当前讲解模块 accent 描边 · 数据流自下而上 · 端口小圆点</text>
+</svg>

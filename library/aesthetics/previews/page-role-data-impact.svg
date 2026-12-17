@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="思源黑体, sans-serif">
+  <rect width="640" height="360" fill="#FFFFFF"/>
+  <text x="28" y="28" font-family="思源黑体, sans-serif" font-size="13" font-weight="bold" fill="#1D2430">数据冲击页</text>
+  <text x="28" y="44" font-size="11" fill="#8A94A0">页面角色 · 模板样张</text>
+  <text x="612" y="28" font-size="10.5" fill="#8A94A0" text-anchor="end">specimen · page-role-data-impact</text>
+  <text x="40" y="182" font-size="84" font-weight="bold" fill="#C25E00" letter-spacing="-2">96.8</text>
+  <text x="214" y="182" font-size="30" fill="#8A94A0">%</text>
+  <text x="44" y="210" font-size="14" fill="#1D2430">关键指标达成率（示例）</text>
+  <rect x="356" y="100" width="92" height="70" rx="10" fill="#F5F7FA"/>
+  <text x="402" y="128" font-size="11" fill="#8A94A0" text-anchor="middle">对比上期</text>
+  <text x="402" y="152" font-size="15" font-weight="bold" fill="#1D2430" text-anchor="middle">+12.4 pt</text>
+  <rect x="456" y="100" width="92" height="70" rx="10" fill="#F5F7FA"/>
+  <text x="502" y="128" font-size="11" fill="#8A94A0" text-anchor="middle">样本量</text>
+  <text x="502" y="152" font-size="15" font-weight="bold" fill="#1D2430" text-anchor="middle">n = 1,024</text>
+  <rect x="556" y="100" width="92" height="70" rx="10" fill="#F5F7FA"/>
+  <text x="602" y="128" font-size="11" fill="#8A94A0" text-anchor="middle">统计口径</text>
+  <text x="602" y="152" font-size="15" font-weight="bold" fill="#1D2430" text-anchor="middle">本期累计</text>
+  <text x="40" y="268" font-size="10.5" fill="#8A94A0">数据来源：表格编号 / 论文出处 / 系统导出（示例）</text>
+  <text x="28" y="336" font-size="10.5" fill="#8A94A0">一页一个主数字 · 单位小两档灰 · 辅数据 ≤3 卡 · 来源脚注必带 · 整表进附录</text>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="思源黑体, sans-serif">
+  <rect width="640" height="360" fill="#FFFFFF"/>
+  <text x="28" y="28" font-family="思源黑体, sans-serif" font-size="13" font-weight="bold" fill="#1D2430">科研进展汇报叙事流</text>
+  <text x="28" y="44" font-size="11" fill="#8A94A0">叙事流 · 模板样张</text>
+  <text x="612" y="28" font-size="10.5" fill="#8A94A0" text-anchor="end">specimen · narrative-flow-progress-report</text>
+  <line x1="40" y1="196" x2="600" y2="196" stroke="#1F4E79" stroke-width="2"/>
+  <circle cx="84" cy="196" r="9" fill="#1F4E79"/>
+  <text x="84" y="226" font-size="11" fill="#8A94A0" text-anchor="middle">p.2</text>
+  <text x="84" y="248" font-size="13" font-weight="bold" fill="#1D2430" text-anchor="middle">指标先行</text>
+  <rect x="56" y="108" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#F5F7FA"/>
+  <text x="84" y="140" font-size="18" font-weight="bold" fill="#C25E00" text-anchor="middle">X/Y</text>
+  <circle cx="192" cy="196" r="9" fill="#1F4E79"/>
+  <text x="192" y="226" font-size="11" fill="#8A94A0" text-anchor="middle">p.3</text>
+  <text x="192" y="248" font-size="13" font-weight="bold" fill="#1D2430" text-anchor="middle">里程碑</text>
+  <rect x="164" y="108" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#F5F7FA"/>
+  <line x1="172" y1="136" x2="212" y2="136" stroke="#1F4E79" stroke-width="1.5"/>
+  <circle cx="176" cy="136" r="3" fill="#1F4E79"/>
+  <circle cx="192" cy="136" r="3" fill="#1F4E79"/>
+  <circle cx="208" cy="136" r="3" fill="#1F4E79"/>
+  <circle cx="300" cy="196" r="9" fill="#1F4E79"/>
+  <text x="300" y="226" font-size="11" fill="#8A94A0" text-anchor="middle">p.4–8</text>
+  <text x="300" y="248" font-size="13" font-weight="bold" fill="#1D2430" text-anchor="middle">技术进展</text>
+  <rect x="272" y="108" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#F5F7FA"/>
+  <rect x="280" y="126" width="12" height="10" rx="2" fill="#1F4E79" opacity="1.00"/>
+  <rect x="294" y="126" width="12" height="10" rx="2" fill="#1F4E79" opacity="0.70"/>
+  <rect x="308" y="126" width="12" height="10" rx="2" fill="#1F4E79" opacity="0.40"/>
+  <circle cx="408" cy="196" r="9" fill="#1F4E79"/>
+  <text x="408" y="226" font-size="11" fill="#8A94A0" text-anchor="middle">p.10</text>
+  <text x="408" y="248" font-size="13" font-weight="bold" fill="#1D2430" text-anchor="middle">风险</text>
+  <rect x="380" y="108" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#F5F7FA"/>
+  <polygon points="408,118 422,142 394,142" fill="none" stroke="#C25E00" stroke-width="1.5"/>
+  <text x="408" y="139" font-size="12" font-weight="bold" fill="#C25E00" text-anchor="middle">!</text>
+  <circle cx="516" cy="196" r="9" fill="#1F4E79"/>
+  <text x="516" y="226" font-size="11" fill="#8A94A0" text-anchor="middle">p.11</text>
+  <text x="516" y="248" font-size="13" font-weight="bold" fill="#1D2430" text-anchor="middle">下期计划</text>
+  <rect x="488" y="108" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#F5F7FA"/>
+  <line x1="496" y1="122" x2="536" y2="122" stroke="#1F4E79" stroke-width="1.5" opacity="0.90"/>
+  <line x1="496" y1="132" x2="536" y2="132" stroke="#1F4E79" stroke-width="1.5" opacity="0.65"/>
+  <line x1="496" y1="142" x2="536" y2="142" stroke="#1F4E79" stroke-width="1.5" opacity="0.40"/>
+  <text x="40" y="286" font-size="12" fill="#1D2430">① 封面：项目名 + 汇报期 + 一句话结论（p.1）</text>
+  <text x="40" y="306" font-size="12" fill="#8A94A0">⑫ 致谢 / 附录入口（表格进附录，不进正文）（p.12–15）</text>
+  <text x="28" y="336" font-size="10.5" fill="#8A94A0">指标先行 → 里程碑 → 技术进展 → 风险 → 下期计划 · 12–15 页 · 每页删掉后故事断不断</text>
+</svg>

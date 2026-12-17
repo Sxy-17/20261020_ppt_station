@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="思源黑体, sans-serif">
+  <rect width="640" height="360" fill="#FDFCF8"/>
+  <text x="28" y="28" font-family="思源宋体, serif" font-size="13" font-weight="bold" fill="#333333">编辑部线框流（流程图）</text>
+  <text x="28" y="44" font-size="11" fill="#8A94A0">图形配方 · 模板样张</text>
+  <text x="612" y="28" font-size="10.5" fill="#8A94A0" text-anchor="end">specimen · diagram-recipe-editorial-flow</text>
+  <rect x="158" y="112" width="246" height="110" rx="4" fill="#F3F0E9"/>
+  <rect x="40" y="150" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+  <text x="86" y="177" font-family="思源宋体, serif" font-size="13" fill="#333333" text-anchor="middle">提出问题</text>
+  <rect x="170" y="150" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+  <text x="216" y="177" font-family="思源宋体, serif" font-size="13" fill="#333333" text-anchor="middle">建立方法</text>
+  <rect x="300" y="150" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#9E2B25" stroke-width="1.5"/>
+  <text x="346" y="177" font-family="思源宋体, serif" font-size="13" fill="#333333" text-anchor="middle">验证</text>
+  <rect x="430" y="150" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+  <text x="476" y="177" font-family="思源宋体, serif" font-size="13" fill="#333333" text-anchor="middle">结论</text>
+  <line x1="132" y1="172" x2="162" y2="172" stroke="#2B2B2B" stroke-width="1.5"/>
+  <polygon points="170.0,172.0 162.0,176.4 162.0,167.6" fill="#2B2B2B"/>
+  <line x1="262" y1="172" x2="292" y2="172" stroke="#2B2B2B" stroke-width="1.5"/>
+  <polygon points="300.0,172.0 292.0,176.4 292.0,167.6" fill="#2B2B2B"/>
+  <line x1="392" y1="172" x2="422" y2="172" stroke="#2B2B2B" stroke-width="1.5"/>
+  <polygon points="430.0,172.0 422.0,176.4 422.0,167.6" fill="#2B2B2B"/>
+  <text x="346" y="140" font-size="11" fill="#9E2B25" text-anchor="middle">当前步</text>
+  <rect x="300" y="250" width="92" height="44" rx="2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+  <text x="346" y="277" font-family="思源宋体, serif" font-size="13" fill="#333333" text-anchor="middle">备选解释</text>
+  <line x1="346" y1="194" x2="346" y2="242" stroke="#2B2B2B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polygon points="346.0,250.0 341.6,242.0 350.4,242.0" fill="#2B2B2B"/>
+  <text x="28" y="336" font-size="10.5" fill="#8A94A0">细墨线白底方块 · 黑线单字重 + 小三角 · 虚线=推断 · 分组用底色不用框 · accent 只给当前步</text>
+</svg>
