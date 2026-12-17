@@ -46,7 +46,7 @@ const editor = (() => {
   }
   // 点到的东西 → 可选对象。
   // 默认 = 鼠标下那个"将来导出成一个 PPT 形状"的对象（一个文字框、一个框、一条线）：
-  //   用户要逐个文字框改属性、逐个框拖动（P3 目录每行、P7 流程图每个框）；旧版默认选整个根级组，只能整体改
+  //   用户要逐个文字框改属性、逐个框拖动（目录页每行、流程图页每个框）；旧版默认选整个根级组，只能整体改
   // whole = true（Alt+单击 / 属性条「整组」）= 它所在的根级语义组
   function unitOf(node, whole) {
     if (!svg || !svg.contains(node) || node === svg) return null;
@@ -316,7 +316,7 @@ const editor = (() => {
     return best;
   }
   // 新建的东西默认用本页已有的颜色，不突兀。
-  // pick="dark"：取本页用过的最深的颜色——正文色几乎总是最深的；按"出现最多"会选到编号/日期的点缀色（P3 实测）
+  // pick="dark"：取本页用过的最深的颜色——正文色几乎总是最深的；按"出现最多"会选到编号/日期的点缀色（目录页实测）
   // pick="common"：取出现最多的（线色、框色这类没有"正文"概念的）
   function pageColor(sel, attr, fallback, pick) {
     const n = new Map();

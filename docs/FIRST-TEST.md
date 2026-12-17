@@ -11,13 +11,13 @@ cd c:/!Minerva/workspace/20261020_ppt_station
 curl -s http://127.0.0.1:7610/api/tasks || .venv/Scripts/python station/server.py --port 7610 &
 ```
 
-素材就绪：`projects/task_20261027_2244`（101 页真课件，已诊断，20 页定调稿在）。
+素材就绪：`projects/task_20261027_2244`（百页级真课件，已诊断，20 页定调稿在）。
 
 ## 第 1 幕 · 选择页（确认包三通道之①）
 
 打开 `http://127.0.0.1:7610/select/task_20261027_2244`
 
-- [ ] 📋 诊断区数字与你对课件的了解一致（4:3 / #063DE8 / 图形页 35 / 拥挤 36）
+- [ ] 📋 诊断区数字与你对课件的了解一致（比例 / 主色 / 图形页数 / 拥挤页数）
 - [ ] 四张风格卡可点选、色板条正确
 - [ ] 点「就这样，出稿」→ 出现"已确认"提示；`selection.json` 落盘
 - [ ] 刷新页面再提交一次 → `project.json` status 变 confirmed/delegate
@@ -39,7 +39,7 @@ curl -s http://127.0.0.1:7610/api/tasks || .venv/Scripts/python station/server.p
 - [ ] 左原页/右新稿对照；←/→ 翻页顺滑
 - [ ] `1/2/3` 裁决、`S` 星标即点即存（刷新页面状态仍在）
 - [ ] 快捷键提示与实际一致
-- [ ] 图形页（如 P4/P5）显示"贴原图"版式；文字页是标准版式
+- [ ] 图形页显示"贴原图"版式；文字页是标准版式
 
 **总览模式**
 - [ ] 筛选片计数正确；缩略图懒加载不卡
@@ -67,8 +67,8 @@ curl -s http://127.0.0.1:7610/api/tasks || .venv/Scripts/python station/server.p
 .venv/Scripts/python station/export/export.py projects/task_20261027_2244
 ```
 
-- [ ] 导出 101 页 pptx；PowerPoint 打开抽查 5 页：
-      通过页=原生排版 / 贴图页=原图 / P2 有动效（动画窗格可改时长）
+- [ ] 导出全部页 pptx；PowerPoint 打开抽查 5 页：
+      通过页=原生排版 / 贴图页=原图 / 首页有动效（动画窗格可改时长）
 - [ ] 随便选一页在 PPT 里直接改字 → 确认全部对象可编辑
 
 ## 记录模板
@@ -80,7 +80,7 @@ curl -s http://127.0.0.1:7610/api/tasks || .venv/Scripts/python station/server.p
 ## 已知边界（不是 bug）
 
 - 批量稿是 80 分：图形页统一贴原图（重绘需点名：意见框或 ✦美化）
-- P36 顶部 7bit 注在公式组（v4 定位）
+- 某页顶部注释落在公式组内（已定位）
 - B 路线（从零做）有地基无端到端样例；D 路线为风格层 v1
 - 结构化模板（母版复用）未实现——引擎 create-template 对接留待后续
 

@@ -2,7 +2,7 @@
 id: page-role-formula
 type: page-role
 name: 公式页
-applies: 关键公式推导/定义页（编译课/算法课常见）
+applies: 关键公式推导/定义页（理工科推导课常见）
 source: 起步撰写
 created: 2026-10-28
 tags: [公式, 定义, 推导]

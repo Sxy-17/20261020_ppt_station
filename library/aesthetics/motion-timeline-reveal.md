@@ -2,7 +2,7 @@
 id: motion-timeline-reveal
 type: motion
 name: 渐开时间轴（Morph 双页配对）
-applies: 时间轴/流程推进类页面；同一张图逐页变一步的渐进讲解序列（如 P7-15 型）
+applies: 时间轴/流程推进类页面；同一张图逐页变一步的渐进讲解序列
 source: 起步撰写
 created: 2026-10-28
 tags: [时间轴, morph, 渐进序列]

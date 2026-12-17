@@ -4,7 +4,7 @@
 
 这批 PNG 是双份用途（需求书界面2）：①审核工作台左栏对照图
 ②"保留原样"裁决的保底贴图原料。分辨率默认 1920 宽：兼顾清晰与体积
-（101 页 × 数百 KB，完全可控）。
+（百页 × 数百 KB，完全可控）。
 
 用法：
     .venv/Scripts/python station/prep/screenshot.py <task_dir> [--width 1920] [--force]

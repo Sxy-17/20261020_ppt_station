@@ -34,9 +34,9 @@ supersedes: ""
 
 ```json
 {"pages": {"2": [
-  {"group": "node-expert",   "effect": "entrance_fade", "order": 1, "duration": 0.3},
-  {"group": "edge-expert-compiler", "effect": "entrance_wipe", "order": 2, "duration": 0.3},
-  {"group": "node-compiler", "effect": "entrance_fade", "order": 3, "duration": 0.3},
-  {"group": "bar-common",    "effect": "entrance_wipe", "order": 9, "duration": 0.5}
+  {"group": "node-source",           "effect": "entrance_fade", "order": 1, "duration": 0.3},
+  {"group": "edge-source-transform", "effect": "entrance_wipe", "order": 2, "duration": 0.3},
+  {"group": "node-transform",       "effect": "entrance_fade", "order": 3, "duration": 0.3},
+  {"group": "bar-summary",         "effect": "entrance_wipe", "order": 9, "duration": 0.5}
 ]}}
 ```

@@ -3,7 +3,7 @@ id: narrative-flow-progress-report
 type: narrative-flow
 name: 科研进展汇报叙事流
 applies: 国家项目/课题组季度汇报：有既定指标与故事线，素材=论文+技术报告+管理系统导出的时间线 md
-source: 起步撰写（原计划解剖 ref 季度 pptx，文件已删；按用户口述结构起草，待用户校准）
+source: 起步撰写（按用户口述结构起草，待用户校准）
 created: 2026-10-28
 tags: [汇报, 项目, 指标]
 supersedes: ""
