@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 工作台总览架构图（给人介绍用，非技术版）
+     为什么手写而不是脚本生成：这是 docs 里的源资产，不是从用户材料衍生的中间产物。
+     方言：ppt-master 规范化 SVG——只用 rect/circle/line/polygon/text，纯色无滤镜，
+     每个语义单元一个 <g> 并带 data-pptx-bounds，可直接用 svg_to_pptx 原生导出成一页可编辑 PPT。
+     构图：引擎在工作台里面（深色块），审美库在工作台外面（下方暖色），两者用一上一下两条箭头构成"越用越懂你"的回路。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN"
+  data-pptx-page-role="content" font-family="Microsoft YaHei" font-size="18">
+  <rect id="page-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+
+  <!-- 标题 -->
+  <g id="title" data-pptx-bounds="60 36 1160 84">
+    <text x="60" y="76" font-size="34" font-weight="bold" fill="#1D2430">一台引擎，一个越用越懂你的审美库</text>
+    <text x="60" y="110" font-size="17" fill="#5F6D80">ppt-master 负责把内容变成可编辑 PPT；你每一次「通过」，都让审美库厚一页</text>
+  </g>
+
+  <!-- 左：进料 -->
+  <g id="inputs" data-pptx-bounds="60 240 170 226">
+    <rect x="60" y="240" width="170" height="56" rx="12" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/>
+    <rect x="76" y="256" width="4" height="24" fill="#C25E00"/>
+    <text x="100" y="275" font-size="18" fill="#1D2430">旧课件</text>
+    <rect x="60" y="325" width="170" height="56" rx="12" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/>
+    <rect x="76" y="341" width="4" height="24" fill="#C25E00"/>
+    <text x="100" y="360" font-size="18" fill="#1D2430">大纲 / 文稿</text>
+    <rect x="60" y="410" width="170" height="56" rx="12" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/>
+    <rect x="76" y="426" width="4" height="24" fill="#C25E00"/>
+    <text x="100" y="445" font-size="18" fill="#1D2430">论文 / 数据</text>
+  </g>
+  <g id="input-arrows" data-pptx-bounds="236 262 62 204">
+    <line x1="236" y1="268" x2="288" y2="268" stroke="#9AA8BA" stroke-width="2"/>
+    <polygon points="298,268 287,263 287,273" fill="#9AA8BA"/>
+    <line x1="236" y1="353" x2="288" y2="353" stroke="#9AA8BA" stroke-width="2"/>
+    <polygon points="298,353 287,348 287,358" fill="#9AA8BA"/>
+    <line x1="236" y1="438" x2="288" y2="438" stroke="#9AA8BA" stroke-width="2"/>
+    <polygon points="298,438 287,433 287,443" fill="#9AA8BA"/>
+  </g>
+
+  <!-- 中：工作台（外层浅面板） -->
+  <g id="workbench" data-pptx-bounds="300 210 620 330">
+    <rect x="300" y="210" width="620" height="330" rx="24" fill="#F5F7FA"/>
+    <text x="330" y="244" font-size="18" font-weight="bold" fill="#1F4E79">工作台</text>
+    <text x="330" y="294" font-size="15" fill="#5F6D80">你来把关</text>
+    <!-- 人在环里：三个动作 -->
+    <g id="you-chips" data-pptx-bounds="470 268 344 40">
+      <rect x="470" y="268" width="104" height="40" rx="12" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="1.5"/>
+      <text x="522" y="294" font-size="16" fill="#1D2430" text-anchor="middle">审页</text>
+      <rect x="590" y="268" width="104" height="40" rx="12" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="1.5"/>
+      <text x="642" y="294" font-size="16" fill="#1D2430" text-anchor="middle">裁决</text>
+      <rect x="710" y="268" width="104" height="40" rx="12" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="1.5"/>
+      <text x="762" y="294" font-size="16" fill="#1D2430" text-anchor="middle">AI 美化</text>
+    </g>
+    <!-- 引擎（工作台里面） -->
+    <g id="engine" data-pptx-bounds="430 330 360 150">
+      <rect x="430" y="330" width="360" height="150" rx="20" fill="#1F4E79"/>
+      <circle cx="496" cy="405" r="26" fill="none" stroke="#9CC4FF" stroke-width="5"/>
+      <circle cx="496" cy="405" r="8" fill="#22D3EE"/>
+      <text x="546" y="400" font-size="26" font-weight="bold" fill="#FFFFFF">ppt-master 引擎</text>
+      <text x="546" y="434" font-size="15" fill="#BBD4F2">把内容变成可编辑的 PPT</text>
+    </g>
+    <text x="610" y="518" font-size="13" fill="#5F6D80" text-anchor="middle">审核 · 编辑 · 导出，都是同一份稿</text>
+  </g>
+
+  <!-- 右：出品 -->
+  <g id="output-arrow" data-pptx-bounds="920 395 78 20">
+    <line x1="920" y1="405" x2="988" y2="405" stroke="#9AA8BA" stroke-width="2"/>
+    <polygon points="998,405 987,400 987,410" fill="#9AA8BA"/>
+  </g>
+  <g id="output" data-pptx-bounds="1000 360 220 90">
+    <rect x="1000" y="360" width="220" height="90" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/>
+    <text x="1110" y="402" font-size="20" font-weight="bold" fill="#1D2430" text-anchor="middle">可编辑 PPTX</text>
+    <text x="1110" y="430" font-size="12" fill="#5F6D80" text-anchor="middle">每个字、每条线都能改</text>
+  </g>
+
+  <!-- 回路 ↓：你的认可 → 沉淀 -->
+  <g id="loop-deposit" data-pptx-bounds="410 546 165 52">
+    <text x="540" y="566" font-size="14" font-weight="bold" fill="#C25E00" text-anchor="end">你点「通过」</text>
+    <text x="540" y="586" font-size="12" fill="#8A5A2B" text-anchor="end">或认可一次 AI 美化</text>
+    <line x1="560" y1="546" x2="560" y2="588" stroke="#C25E00" stroke-width="2.5"/>
+    <polygon points="560,598 554,586 566,586" fill="#C25E00"/>
+  </g>
+  <!-- 回路 ↑：生成前先读库 -->
+  <g id="loop-read" data-pptx-bounds="650 546 178 52">
+    <line x1="660" y1="598" x2="660" y2="556" stroke="#1F4E79" stroke-width="2.5"/>
+    <polygon points="660,546 654,558 666,558" fill="#1F4E79"/>
+    <text x="680" y="566" font-size="14" font-weight="bold" fill="#1F4E79">下次生成先读库</text>
+    <text x="680" y="586" font-size="12" fill="#5F6D80">越来越懂你的口味</text>
+  </g>
+
+  <!-- 外：审美库（工作台外面，越用越厚） -->
+  <g id="library" data-pptx-bounds="300 600 920 84">
+    <rect x="300" y="600" width="920" height="84" rx="20" fill="#FFF7ED" stroke="#F1D7B5" stroke-width="1.5"/>
+    <!-- 一摞卡：越用越厚 -->
+    <rect x="334" y="622" width="34" height="44" rx="4" fill="#FFFFFF" stroke="#E0B27A" stroke-width="1.5"/>
+    <rect x="342" y="616" width="34" height="44" rx="4" fill="#FFFFFF" stroke="#E0B27A" stroke-width="1.5"/>
+    <rect x="350" y="610" width="34" height="44" rx="4" fill="#FFFFFF" stroke="#C25E00" stroke-width="2"/>
+    <text x="412" y="640" font-size="22" font-weight="bold" fill="#8A4B08">审美库</text>
+    <text x="412" y="666" font-size="13" fill="#8A5A2B">模板 · 图形配方 · 动效 · 页面角色 · 叙事流 —— 每篇一个 .md，只增不删</text>
+    <text x="1190" y="640" font-size="16" font-weight="bold" fill="#C25E00" text-anchor="end">越用越厚 →</text>
+    <text x="1190" y="664" font-size="12" fill="#8A5A2B" text-anchor="end">18 篇起步，每份你认可的稿 +1</text>
+  </g>
+</svg>
