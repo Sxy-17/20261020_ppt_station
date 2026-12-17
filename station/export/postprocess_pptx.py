@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """段落化后处理器 v3（lxml 元素级操作，替代脆弱的正则手术）
 
-v3 新增（ch3 原生直出规范，见 library/aesthetics/other-native-pptx-workflow.md）：
+v3 新增（原生直出规范，见 library/aesthetics/other-native-pptx-workflow.md）：
   3) 行首字面圆点标记 → 原生 bullet 段落属性（对齐用户手工示范页）：
      - 首 run == "•"            → 一级：无 marL，buChar "•"（buFont Arial）
      - 首 run == "–"+1 全角空格 → 二级：marL=742950  lvl=2  indent=-342900，buChar "–"
@@ -10,7 +10,7 @@ v3 新增（ch3 原生直出规范，见 library/aesthetics/other-native-pptx-wo
   4) 处理过的段落框末尾补空段（endParaRPr sz=1800 + buNone，对齐示范页）
 保留 v2 行为：
   1) <a:br> 处把所在 <a:p> 拆成多个 <a:p>（pPr 复制继承）
-  2) 段首 \u200b+NBSP{1,}+· 剥前缀 → 注入 buChar="·" + marL 层级缩进（chapter2 方言）
+  2) 段首 \u200b+NBSP{1,}+· 剥前缀 → 注入 buChar="·" + marL 层级缩进（v2 方言）
   5) 残余 ZWSP 全清
 用法：postprocess_pptx.py <pptx路径>
 """
@@ -26,7 +26,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 def a(tag): return f"{{{A}}}{tag}"
 
-LEVEL2_MARL, LEVEL2_INDENT = 342900, -342900   # v2 chapter2 方言
+LEVEL2_MARL, LEVEL2_INDENT = 342900, -342900   # v2 方言
 L1_MARL, L1_LVL = 742950, "2"                  # v3 二级（示范页实测）
 L2_MARL, L2_LVL = 1257300, "4"                 # v3 三级
 BU_COLOR = "1F4E79"
@@ -169,7 +169,7 @@ for item in zin.infolist():
             parent.remove(p)
             for k, np in enumerate(new_ps):
                 parent.insert(idx + k, np)
-        # 2) v2 chapter2 方言：ZWSP+NBSP+· → 原生二级
+        # 2) v2 方言：ZWSP+NBSP+· → 原生二级
         for p in root.iter(a("p")):
             first_r = p.find(a("r"))
             if first_r is None:

@@ -43,7 +43,7 @@ supersedes: ""
 
 ## 图形配方倾向
 
-- 树/图结构用圆圈+手绘线；CFG 类用椭圆节点+弯箭头
+- 树/图结构用圆圈+手绘线；流程图类用椭圆节点+弯箭头
 - 与 diagram-recipe-whiteboard-arrows 搭配
 
 ## 禁止清单

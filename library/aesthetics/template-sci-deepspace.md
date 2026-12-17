@@ -40,7 +40,7 @@ supersedes: ""
 ## 用色纪律
 
 - background 深空蓝黑打底；primary 亮蓝承担结构与图表主系列
-- accent 青是信号色：最新结果、活跃状态、重点数字
+- accent 青是信号色：最新结果、启用状态、重点数字
 - secondary_accent 紫只出现在图表第三系列，勿用于文字
 
 ## 图形配方倾向

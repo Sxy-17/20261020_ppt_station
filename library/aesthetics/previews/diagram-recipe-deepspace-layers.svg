@@ -50,5 +50,5 @@
   <polygon points="436.0,136.0 440.4,144.0 431.6,144.0" fill="#4C8DFF"/>
   <line x1="312" y1="183" x2="384" y2="183" stroke="#585F6B" stroke-width="1.5"/>
   <polygon points="392.0,183.0 385.0,186.8 385.0,179.2" fill="#585F6B"/>
-  <text x="28" y="336" font-size="10.5" fill="#9FB0AC">层带 + 层名竖排 · 圆角卡亮边 30% · 当前讲解模块 accent 描边 · 数据流自下而上 · 端口小圆点</text>
+  <text x="28" y="336" font-size="10.5" fill="#9FB0AC">层带 + 层名竖排 · 圆角卡亮边 30% · 当前讲解模块 accent 描边 · 信息流自下而上 · 端口小圆点</text>
 </svg>

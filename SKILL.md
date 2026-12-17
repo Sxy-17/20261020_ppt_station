@@ -47,10 +47,10 @@ metadata:
    - **agent 无视觉能力时必须提示用户三选一**：①切换视觉模型跑标注（推荐）②派有视觉的会话/子代理专跑标注 ③跳过（后果：图形页全部保留原样贴图，仅靠 XML 强调信息）——绝不允许无视觉猜画（R15）
 3. **确认包** = 诊断报告+处方（模板卡片直接用库内预生成样张 `previews/*.svg`，**禁止现场渲染对比页**——用户要「用我的内容试」才现渲染），三通道任一完成：①选择页点选 ②聊天快答（"1A"）③委托（"你定"→按推荐值出 10 页试稿直接进工作台）
 4. **初稿生成**（agent 手写 SVG，方言=引擎扁平页契约，关键规则）：
-   - 先读审美库 `type: template` 选篇（palette tokens+纪律）+ 图形页兼读 `diagram-recipe`；目标字体用本机已装（如 Microsoft YaHei）；**字体定律（用户定，chapter2 实战）**：代码块用 Consolas，其余一切文字（含标题/正文/公式文本/图注）用 Microsoft YaHei——导出后可用 `station/export/` 字体统一脚本复核，禁止 Times/仿宋/宋体/Arial 等混入
+   - 先读审美库 `type: template` 选篇（palette tokens+纪律）+ 图形页兼读 `diagram-recipe`；目标字体用本机已装（如 Microsoft YaHei）；**字体定律（用户定，实战校准）**：代码块用 Consolas，其余一切文字（含标题/正文/公式文本/图注）用 Microsoft YaHei——导出后可用 `station/export/` 字体统一脚本复核，禁止 Times/仿宋/宋体/Arial 等混入
    - **对象保真清单（逐类映射，meta.counts 驱动）**：原页每个可识别 object 类别在新稿里保持同类独立对象，只许升格不许降格——
      图片→贴图；表格→SVG 表格（可加 `--native-charts-and-tables` 升原生）；OLE 公式→文本/Unicode 公式重排或原生公式标记；手画线→独立线形状；文本框→独立文本框；形状→形状。禁止：对象→合并/贴图化/降格为纯文字
-   - 每页写 `pages/NNN/draft.svg`：viewBox 按画幅（16:9=0 0 1280 720）；根 svg 带 `lang="zh-CN"` + `data-pptx-page-role`（diagram→content）+ 公共 `font-family`；背景全幅 rect 带 id+`data-pptx-role="background"`；**每个语义组 `<g id>` + `data-pptx-bounds` 且互不重叠**（标题独立成组）；每逻辑段一个 `<text>`，续行用定位 tspan（复读 x + 正 dy），行内强调用非定位 tspan；色全大写 #RRGGBB；箭头走 marker 三角契约；`&<>` 必须 XML 转义，**缩进用 NBSP**（普通空格会被吞）；**列表圆点是文字不是图形**——行首 •/·/编号是所在 <text> 的首字符（tspan 可单独上色），禁止 circle/shape 充当项目符号（原版圆点与文字同框整体可编辑，画成图形=对象降格，chapter2 P1 用户纠偏）；**非装饰性文字 ≥24px（=18pt，1px=0.75pt）**，装饰性例外仅页码/水印/微型轴标，塞不下重排布局不许缩字（chapter2 用户定律）；**像段落的文字=一个文本框**：同一列表/段落块合并为一个 `<text data-pptx-text-model="paragraphs" data-paragraph-line-height="…">`，首行=`<text>` 本体文字、后续每行=定位 tspan（x=首行x，dy=行距——**必须定位，否则浏览器渲染挤成一排**）；导出产物经 `station/export/postprocess_pptx.py` 段落化（`a:br`→真回车 `a:p`；二级行首 ZWSP+NBSP+· →原生 `buChar`+marL 层级缩进；一级 `•` 引擎原生符号）。层级缩进用行首 ZWSP+NBSP 字面字符，禁用 x 表缩进（chapter2 用户定律，实测终版 v3）；**圆点忠实原文**：原文有圆点才写圆点（同型同级同位），原文无圆点的段落**不得加圆点**，段落分行/分框/层级缩进一律按原文结构复刻，不许增删装饰（chapter2 用户定律）；层级缩进=行首字面 ZWSP+NBSP（合并框内禁止用 x 表缩进）
+   - 每页写 `pages/NNN/draft.svg`：viewBox 按画幅（16:9=0 0 1280 720）；根 svg 带 `lang="zh-CN"` + `data-pptx-page-role`（diagram→content）+ 公共 `font-family`；背景全幅 rect 带 id+`data-pptx-role="background"`；**每个语义组 `<g id>` + `data-pptx-bounds` 且互不重叠**（标题独立成组）；每逻辑段一个 `<text>`，续行用定位 tspan（复读 x + 正 dy），行内强调用非定位 tspan；色全大写 #RRGGBB；箭头走 marker 三角契约；`&<>` 必须 XML 转义，**缩进用 NBSP**（普通空格会被吞）；**列表圆点是文字不是图形**——行首 •/·/编号是所在 <text> 的首字符（tspan 可单独上色），禁止 circle/shape 充当项目符号（原版圆点与文字同框整体可编辑，画成图形=对象降格，用户纠偏）；**非装饰性文字 ≥24px（=18pt，1px=0.75pt）**，装饰性例外仅页码/水印/微型轴标，塞不下重排布局不许缩字（用户定律）；**像段落的文字=一个文本框**：同一列表/段落块合并为一个 `<text data-pptx-text-model="paragraphs" data-paragraph-line-height="…">`，首行=`<text>` 本体文字、后续每行=定位 tspan（x=首行x，dy=行距——**必须定位，否则浏览器渲染挤成一排**）；导出产物经 `station/export/postprocess_pptx.py` 段落化（`a:br`→真回车 `a:p`；二级行首 ZWSP+NBSP+· →原生 `buChar`+marL 层级缩进；一级 `•` 引擎原生符号）。层级缩进用行首 ZWSP+NBSP 字面字符，禁用 x 表缩进（用户定律，实测终版 v3）；**圆点忠实原文**：原文有圆点才写圆点（同型同级同位），原文无圆点的段落**不得加圆点**，段落分行/分框/层级缩进一律按原文结构复刻，不许增删装饰（用户定律）；层级缩进=行首字面 ZWSP+NBSP（合并框内禁止用 x 表缩进）
    - 图形页重绘：**必须由具备视觉的 agent 看 `original.png` 后重画，且优先参照 vision.md 已记拓扑**，拓扑保真是硬约束（原图的形状/连线/层级逻辑不许改，只换视觉语言）；无视觉会话**禁止猜画**，图形页初稿一律降级为"保留原样"：贴原图 `../images/pNNN_original.png`（等比缩放入画幅，加白底），待有视觉会话再重绘
    - 原文强调（meta.emphasis：颜色/加粗/**文字级下划线 u=**）与 **meta.line_marks（手画线形状含坐标）** 必须重现，且**形态保真**：文字级下划线→text-decoration；**独立线/波浪线形状→导出后仍是独立形状**（SVG 独立线元素，不转文字属性，保持可单独选中）——线放所依附内容组的内部嵌套组（§4.3 叠放标注不占独立 zone，否则 bounds 重叠拦截）；线与文字的空间对应不确定时以视觉模型/用户确认为准；ink 墨迹（第三形态）位置由 vision.md 记录，同样以独立形状重现
    - **生成循环（fail-fast，禁止积累）**：每写完一页 draft.svg 立即 `.venv/Scripts/python station/qc.py <该页>` 秒级预检（bounds 重叠/文字溢出/viewBox 越界/转义全算），过了才写下一页；写前自查三件事：①布局先划格子（root 组 bounds 互不相交再填内容）②文字宽度估算（中文 ≈1.0×字号、拉丁/等宽 ≈0.55×字号，先算后写）③特殊字符（&<> 转义、缩进 NBSP）
@@ -74,13 +74,13 @@ metadata:
 
 素材盘点处方 → **大纲卡片确认**（outline.json，B 的命门闸，双入口可改）→ 生成（可选工作台流式观看）→ 单面板终审（裁决只剩 通过/★）。详案 PLAN §3。
 
-## 3.5 A·翻新 原生直出路线（ch3 式，文字列表页免 SVG）
+## 3.5 A·翻新 原生直出路线（文字列表页免 SVG）
 
 文字列表为主的 .ppt 翻新可跳过 SVG 中间层：python-pptx 从 source 代码层提取段落树
 （文字+level），直接重建**原生内容占位符**（一个文本框、原生 lvl 缩进、原生 buChar、
 行距 150%、雅黑 L0=26/L1+=22、中英拆 run）。图形页单独处理（贴图或另绘）。
 完整五步流程、段落 XML 属性值、颜色/字体/字号表、铁律：
-**`library/aesthetics/other-native-pptx-workflow.md`**（2026-11-23 chapter3 P2 用户示范验收）。
+**`library/aesthetics/other-native-pptx-workflow.md`**（2026-11-23 用户示范验收）。
 该文件 §7 另含 **SVG 预览方言**（工作台可审的中间层：一个 `<text>` 多 tspan、
 行首 tspan 必须带 x、`data-paragraph-soft-break="0"` 分段、前导 NBSP 编码 bullet 缩进、
 `data-pptx-frame` 声明框宽），配生成器 `station/prep/gen_native_list_svg.py`
@@ -128,7 +128,7 @@ projects/<任务>/
 | 图形页初稿 / 重绘 / ✦美化选中 | `diagram-recipe` + 当前 template 的色板 |
 | 动效（Morph 配对/入场序列） | `motion` |
 | 整份新 PPT 的页面骨架 | `narrative-flow`（B 路线） |
-| 文字列表页原生直出（ch3 式，免 SVG） | `other-native-pptx-workflow` |
+| 文字列表页原生直出（免 SVG） | `other-native-pptx-workflow` |
 
 - **库可为空**：空则用自己的设计能力，此钩子永远生效
 - **沉淀钩子（必须执行）**：用户裁决"通过"的页面设计、认可的✦美化结果——主动提议"要不要沉淀成审美 .md？"，这是库最重要的进料渠道

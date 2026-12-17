@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""文字列表页原生直出·SVG 预览方言生成器（ch3 式，配套 other-native-pptx-workflow.md）
+"""文字列表页原生直出·SVG 预览方言生成器（配套 other-native-pptx-workflow.md）
 
 从 sources/source.pptx 代码层提取段落树，按"PPT 排版参数对齐常量"输出方言 draft.svg
 （一个 <text> 多 tspan、行首 x/soft-break/dy、字面 bullet+前导空白缩进、data-pptx-frame）。
@@ -13,8 +13,8 @@
 - 段落树：python-pptx 代码层提取（para.level + runs 文本），空段跳过；
   shape 名带"标题"→标题框，其余（非空）→内容占位符。
 - 强调映射（可选）：--emphasis-file JSON：
-  {"2": [{"text": "幺模变换", "extra": " font-weight=\"bold\""},
-          {"text": "向量化", "extra": " font-weight=\"bold\" fill=\"#FF0000\""}]}
+  {"2": [{"text": "示例强调一", "extra": " font-weight=\"bold\""},
+          {"text": "示例强调二", "extra": " font-weight=\"bold\" fill=\"#FF0000\""}]}
   （key=页号字符串，text 精确匹配段落全文，extra=追加到文字 tspan 的属性串）
 - 无正文（章节/封面/全图形页）自动跳过并提示。
 - 写入走 write_draft.py 同款 mtime 保护（已有稿自动带 base-mtime；QC 失败不落盘）。
@@ -39,7 +39,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[2]
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
-# —— 常量组（验收锚点：chapter3_前10页_初审.pptx P1/P2，用户眼验 2026-11-23）——
+# —— 常量组（验收锚点：用户示范页，眼验 2026-11-23）——
 SZ0, SZ1, DY, X_TEXT = 26, 22, 52, 95
 DY_DENSE = {0: 44, 1: 38}   # 长列表页（>9 行）紧凑行距：字号不缩，行距压缩
 LEAD = {0: "", 1: "\u00a0" * 3, 2: "\u00a0" * 7}     # bullet 前导空白（层级缩进）
@@ -53,7 +53,7 @@ def esc(t: str) -> str:
 def extract_tree(src_pptx, page):
     """代码层提取段落树（run 级颜色）：[(lvl, [(text, color|None), ...]), ...] + 标题。
 
-    标题判定不靠 shape 名（ch3 原版多页标题叫 Rectangle 2）：取 y<1.2in 的
+    标题判定不靠 shape 名（部分原版多页标题叫 Rectangle 2）：取 y<1.2in 的
     第一个含文字 shape。段落文本清理 VT 控制符（原 PPT 竖排换行）。
     红字等强调从 run 的 color 取——原生 PPT 的强调必须在 SVG 方言里保留。
     """

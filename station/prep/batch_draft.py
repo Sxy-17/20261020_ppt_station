@@ -89,7 +89,7 @@ def apply_emphasis(line: str, emphasis: list) -> list:
         if len(t) < 2:
             continue
         st = {}
-        # bold 不再应用：老课件 run 级 b=1 是伪粗残留（教训：P5/P17/P20/P21/P25 五页
+        # bold 不再应用：老课件 run 级 b=1 是伪粗残留（教训：五页实证
         # 用户实证无真粗）。颜色/下划线仍保留；真粗页由用户在审核中点名。
         if e.get("color"):
             c = str(e["color"]).upper()
@@ -178,8 +178,8 @@ def toc_page(meta) -> str:
 def content_page(meta, text_md: str = "") -> str:
     outline, emphasis = meta.get("outline", []), meta.get("emphasis", [])
     if not outline:
-        # 回退：无大纲层级的页（extract 抽不出 lvl，如 P4/P50）用「## 文字」行当 L0 条目；
-        # 否则 body-list 全空（用户实测 P4"没字啊"）。首行若与标题重复则跳过。
+        # 回退：无大纲层级的页（extract 抽不出 lvl，如部分页）用「## 文字」行当 L0 条目；
+        # 否则 body-list 全空（用户实测"没字啊"）。首行若与标题重复则跳过。
         grab, in_sec = [], False
         for ln in text_md.splitlines():
             if ln.startswith("## "):
@@ -192,7 +192,7 @@ def content_page(meta, text_md: str = "") -> str:
         outline = [{"text": t, "lvl": 0} for t in grab]
         # 回退条目无层级信息，长列表自然落入下面的密集级；紧凑开关由 many 统一接管
     rows, y = [], 196
-    # 行距（用户实测校准 2026-11-04：P4/P5"段间距略大"）：舒适档 = 字号×1.9；
+    # 行距（用户实测校准 2026-11-04："段间距略大"）：舒适档 = 字号×1.9；
     # 长列表或预计溢出时降密集档（19px、×1.35+3），宁可密也不截断内容
     SIZES = {0: 26, 1: 24, 2: 22, 3: 20}
     XS = {0: 80, 1: 124, 2: 168, 3: 212}
@@ -226,7 +226,7 @@ def content_page(meta, text_md: str = "") -> str:
         segs = apply_emphasis(o["text"], emphasis)
         wrapped = wrap_tspans(segs, tx, size, int((1200 - tx) * 0.93))
         # 0.93 安全系数：质检器对拉丁/湿排混行的估宽（≈0.96×字号含 headroom）比
-        # wrap_tspans 的 0.55×拉丁更保守，不留余量会在质检门反复撞线（P21/70/71/85）
+        # wrap_tspans 的 0.55×拉丁更保守，不留余量会在质检门反复撞线（四页实测）
         dot_sz = 8 if many else (12, 10, 8, 8)[lvl]
         rows.append(f'    <text x="{x + 2}" y="{y - 1}" font-size="{dot_sz}" fill="{PRIM}">●</text>')
         rows.append(f'    <text x="{tx}" y="{y}" font-size="{size}">{wrapped}</text>')

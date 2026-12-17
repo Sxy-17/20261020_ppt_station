@@ -458,7 +458,7 @@ def sp_narrative_progress(p: P) -> str:
 
 
 SPECIMENS = {
-    "diagram-recipe-deepspace-layers": (sp_deepspace_layers, "层带 + 层名竖排 · 圆角卡亮边 30% · 当前讲解模块 accent 描边 · 数据流自下而上 · 端口小圆点"),
+    "diagram-recipe-deepspace-layers": (sp_deepspace_layers, "层带 + 层名竖排 · 圆角卡亮边 30% · 当前讲解模块 accent 描边 · 信息流自下而上 · 端口小圆点"),
     "diagram-recipe-editorial-flow": (sp_editorial_flow, "细墨线白底方块 · 黑线单字重 + 小三角 · 虚线=推断 · 分组用底色不用框 · accent 只给当前步"),
     "diagram-recipe-pastel-zones": (sp_pastel_zones, "一层一色系 · 层内近白 · 全图仅一处鲜蓝 · 连接线永远中性灰 · 蓝灰五级文字 · 零渐变零阴影零虚线"),
     "diagram-recipe-whiteboard-arrows": (sp_whiteboard_arrows, "短语大字无框 · 弧线箭头单字重 · 不对称自由布局 · 红笔只给批注层 · 无网格无虚线"),

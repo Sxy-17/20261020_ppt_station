@@ -1,20 +1,20 @@
 ---
 id: other-native-pptx-workflow
 type: other
-name: 原生 PPTX 直出（ch3 式）
+name: 原生 PPTX 直出
 category: ""
 applies: 文字列表为主的整本 .ppt 翻新（16:9 + 学术·现代模板）；不经 SVG 中间层，python-pptx 直接产出原生段落 PPTX
 source: 翻新沉淀
 created: 2026-11-23
-tags: [原生段落, 内容占位符, ch3, 翻新, 工作流]
+tags: [原生段落, 内容占位符, 翻新, 工作流]
 supersedes: ""
 ---
 
-# 原生 PPTX 直出工作流（ch3 式）
+# 原生 PPTX 直出工作流
 
 > 一句话性格：从源 PPT **代码层**复制段落树，在 PPTX 里重建**原生内容占位符**（一个文本框、
 > 原生 lvl 缩进、原生 buChar 圆点），拒绝视觉模拟、拒绝一行一框。
-> 2026-11-23 由 chapter3 P2 用户示范验收（对照用户手改的 chapter3_前10页_初审.pptx P2）。
+> 2026-11-23 由用户示范验收（对照用户手改的示范页）。
 
 ## 1. 适用判断
 
@@ -107,9 +107,9 @@ supersedes: ""
 - 每页交付前必须"COM 渲染 + 结构回读"双验证。
 - 引擎绕行提示：若仍走 svg_to_pptx，需 `--reflow-text` +
   `<tspan data-paragraph-soft-break="0">` 强制分段 + `data-pptx-frame` 声明框宽，
-  否则一行一框/长行折行（chapter3 P1 实测）；原生直出路线无此坑。
+  否则一行一框/长行折行（实测）；原生直出路线无此坑。
 
-## 7. SVG 预览方言（工作台可审的中间层，2026-11-23 ch3 P1 验收）
+## 7. SVG 预览方言（工作台可审的中间层，2026-11-23 用户验收）
 
 工作台审核对象是 draft.svg——文字列表页在不走原生直出脚本时（或需要工作台展示时），
 用本节方言写 SVG，导出后仍能得到 §3 的原生段落结构。
